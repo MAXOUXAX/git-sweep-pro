@@ -27,7 +27,7 @@ export const AGENT_BLOCK = `${START_MARKER}
 
 Use \`gsp\` (git-sweep-pro) for Git cleanup, not \`git branch -D\`, \`git worktree remove\` or \`git push --delete\`: gsp checks that no work would be lost, and \`gsp restore\` can recreate the branches it deletes.
 
-- After merging a pull request: \`gsp post-pr --yes\` from the branch's worktree, or \`gsp post-pr <branch> --yes\` from anywhere else. If it removed the worktree you were in, continue in \`nextCwd\` (with \`--json\`) or the directory it prints.
+- After merging a pull request or merge request, right away: \`gsp post-pr --yes\` from the branch's worktree, or \`gsp post-pr <branch> --yes\` from anywhere else. Merged into another branch than the default one, such as a release branch: add \`--into <that branch>\`, as nothing proves the merge any more once that branch is rebased into the default one. If it removed the worktree you were in, continue in \`nextCwd\` (with \`--json\`) or the directory it prints.
 - Clean the repository: \`gsp clean --json\` to read the plan, then \`gsp clean --yes\`.
 - Delete one branch: \`gsp clean <branch> --yes\`. Add \`--force\` only when the person agreed; \`gsp restore\` can bring the branch back.
 - Remove a worktree you created (review, scratch): \`gsp worktree remove <path>\`. If it is kept, read why. Add \`--discard-changes\` only when everything listed is yours to throw away: uncommitted changes and ignored files are deleted for good.
